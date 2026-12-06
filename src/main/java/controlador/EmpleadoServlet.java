@@ -75,8 +75,13 @@ public class EmpleadoServlet extends HttpServlet {
 
             Producto nuevo = new Producto(0, nombre, precio, categoria, stock);
             productoDAO.insertarProducto(nuevo);
+        } else if ("descargar_contabilidad".equals(accion)) {
+            String contenidoCSV = apartadoDAO.generarReporteContableCSV();
+            response.setContentType("text/csv; charset=UTF-8");
+            response.setHeader("Content-Disposition", "attachment; filename=\"reporte_contable_LC.csv\"");
+            response.getWriter().write(contenidoCSV);
+            return;
         }
-
         response.sendRedirect("empleado");
     }
 }

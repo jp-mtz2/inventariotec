@@ -52,13 +52,21 @@
     <!-- PANEL DE EMPLEADO (Si ya inició sesión) -->
     <div style="display: flex; justify-content: space-between; align-items: center; max-width: 950px;">
         <h2>Panel de Mostrador - Apartados Pendientes</h2>
-        <form action="empleado" method="POST" style="margin:0;">
-            <input type="hidden" name="accion" value="logout">
-            <button type="submit" style="background:#dc3545; color:white; border:none; padding:7px 12px; border-radius:4px; cursor:pointer;">
-                Cerrar Sesión
-            </button>
-        </form>
     </div>
+    <div style="display: flex; gap: 10px;">
+            <form action="empleado" method="POST" style="margin:0;">
+                <input type="hidden" name="accion" value="descargar_contabilidad">
+                <button type="submit" style="background:#198754; color:white; border:none; padding:7px 14px; border-radius:4px; cursor:pointer; font-weight:bold;">
+                    Descargar Reporte Contable
+                </button>
+            </form>
+            <form action="empleado" method="POST" style="margin:0;">
+                <input type="hidden" name="accion" value="logout">
+                <button type="submit" style="background:#dc3545; color:white; border:none; padding:7px 12px; border-radius:4px; cursor:pointer;">
+                    Cerrar Sesión
+                </button>
+            </form>
+        </div>
   <hr style="margin: 20px 0 25px 0; border: 0; border-top: 1px solid #ddd;">
 
     <div style="display: flex; justify-content: space-between; align-items: center; max-width: 950px;">

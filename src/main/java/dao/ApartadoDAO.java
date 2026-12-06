@@ -163,4 +163,47 @@ public class ApartadoDAO {
             }
         }
     }
+   public String generarReporteContableCSV() {
+        String texto = "RESUMEN FINANCIERO - COMERCIALIZADORA L.C.\n";
+        texto += "Ingresos Ventas,Costo de Ventas,Utilidad Bruta,Valor Almacen (Costo),Valor Almacen (Venta)\n";
+
+        Connection con = conexion.getConexion();
+        if (con == null) {
+            return "Sin conexion a la base de datos";
+        }
+
+        try (Connection c = con) {
+            // 1. Leer el resumen financiero
+            PreparedStatement ps1 = c.prepareStatement("SELECT * FROM vista_resumen_contable");
+            ResultSet rs1 = ps1.executeQuery();
+            if (rs1.next()) {
+                texto += rs1.getDouble("ingresos_ventas") + ","
+                       + rs1.getDouble("costo_de_ventas") + ","
+                       + rs1.getDouble("utilidad_bruta") + ","
+                       + rs1.getDouble("valor_almacen_costo") + ","
+                       + rs1.getDouble("valor_almacen_venta") + "\n\n";
+            }
+
+            // 2. Leer las pólizas de ingresos
+            texto += "POLIZA DE INGRESOS Y SALIDA DE ALMACEN\n";
+            texto += "Folio,Fecha,Concepto,Cargo Caja,Abono Ventas,Cargo Costo,Abono Almacen,Ganancia\n";
+
+            PreparedStatement ps2 = c.prepareStatement("SELECT * FROM vista_polizas_ingresos");
+            ResultSet rs2 = ps2.executeQuery();
+            while (rs2.next()) {
+                texto += rs2.getString("folio_poliza") + ","
+                       + rs2.getTimestamp("fecha") + ","
+                       + rs2.getString("concepto").replace(",", " ") + ","
+                       + rs2.getDouble("cargo_caja_bancos") + ","
+                       + rs2.getDouble("abono_ventas") + ","
+                       + rs2.getDouble("cargo_costo_ventas") + ","
+                       + rs2.getDouble("abono_almacen") + ","
+                       + rs2.getDouble("ganancia_neta") + "\n";
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al generar reporte: " + e.getMessage());
+        }
+
+        return texto;
+    }
 }
