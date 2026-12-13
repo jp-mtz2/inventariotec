@@ -1,7 +1,6 @@
+//César y Juanpa
 package modelo;
-
 import java.sql.Timestamp;
-
 public class Transaccion {
     //Atributos
     private int id;
@@ -80,5 +79,4 @@ public class Transaccion {
     public void setFecha(Timestamp fecha) {
         this.fecha = fecha;
     }
-    
 }
