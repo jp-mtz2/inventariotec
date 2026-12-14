@@ -171,10 +171,10 @@
             <%
                 List<Transaccion> listaTransacciones = (List<Transaccion>) request.getAttribute("listaTransacciones");
                 if (listaTransacciones == null) listaTransacciones = new TransaccionDAO().listarTodas();
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");<!--Formato de fecha-->
 
                 if (listaTransacciones != null && !listaTransacciones.isEmpty()) {
-                    for (Transaccion t : listaTransacciones) {
+                    for (Transaccion t : listaTransacciones) { <!--Recorre cada venta-->
             %>
             <tr>
                 <td><strong><%= t.getUsuario() %></strong></td>
