@@ -44,11 +44,11 @@
         </thead>
         <tbody>
             <%
-                List<Producto> lista = (List<Producto>) request.getAttribute("listaProductos"); //Recibe la lista
-                if (lista == null) lista = new ProductoDAO().listarTodos(); //si no llegó la consulta
+                List<Producto> lista = (List<Producto>) request.getAttribute("listaProductos"); <!--Recibe la lista-->
+                if (lista == null) lista = new ProductoDAO().listarTodos(); <!--si no llegó la consulta-->
 
-                if (lista != null && !lista.isEmpty()) { //Revisa que tenga elementos
-                    for (Producto p : lista) {//Recorre producto por producto
+                if (lista != null && !lista.isEmpty()) { <!--Revisa que tenga elementos-->
+                    for (Producto p : lista) {<!--Recorre producto por producto-->
             %>
             <tr>
                 <td><strong><%= p.getNombre() %></strong></td>
@@ -63,7 +63,7 @@
                             <input type="text" name="cliente" placeholder="Tu nombre" required>
                             <button type="submit">Apartar (30 min)</button>
                         </form>
-                    <% } else { %> //Lista vacia: se muestra un aviso
+                    <% } else { %> <!--Lista vacia: se muestra un aviso-->
                         <span class="agotado">Agotado</span>
                     <% } %>
                 </td>
